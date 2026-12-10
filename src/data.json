@@ -122,9 +122,9 @@
     {
         "id": 8,
         "name": "Express RESTful API with Angular",
-        "description": "RESTful API built with Node.js and Express, using raw SQL against MySQL. Angular SPA frontend served behind an Nginx reverse proxy, both containerized with Docker. Includes JWT authentication, CI pipelines for both frontend and backend via GitHub Actions, and Azure infrastructure provisioned with Terraform.",
+        "description": "RESTful API built with Node.js and Express, using raw SQL against MySQL. The Angular single-page frontend is written in TypeScript and served behind an Nginx reverse proxy. Both the frontend and backend are containerized with Docker. Includes JWT authentication, GitHub Actions CI for both components and Azure infrastructure provisioned with Terraform.",
         "tags": ["NodeJS", "Express", "Jest",
-         "JWT", "Angular", "MySQL",
+         "JWT", "Angular", "TypeScript", "MySQL",
          "Docker", "Azure", "Terraform",
          "IaC", "GitHub Actions"],
         "type": "full-stack",
@@ -172,10 +172,20 @@
     {
         "id": 12,
         "name": "Project & Task Management REST API",
-        "description": "A C# and ASP.NET Core REST API for managing users, projects and tasks. Built with a layered architecture, Entity Framework Core and SQL Server with Docker Compose and unit tests using xUnit and Moq. Features include project ownership, task assignment, priorities, due dates and controlled status transitions.",
-        "tags": ["C#", ".NET 10", "ASP.NET Core", "REST API", "Entity Framework Core", "SQL Server", "Docker Compose", "xUnit", "Moq", "OpenAPI", "Dependency Injection", "Async/Await", "GitHub Actions"],
+        "description": "A REST API built in C# with ASP.NET Core for managing users, projects and tasks. It uses a layered architecture with Entity Framework Core and SQL Server, Docker Compose for local development and xUnit and Moq for unit testing. Features include authentication, authorization, project ownership, task assignment, priorities, due dates and controlled status transitions. Terraform provisions Azure App Service, API Management, Azure SQL and virtual networking.",
+        "tags": ["C#", ".NET 10", "ASP.NET Core", "REST API", "EF Core", "SQL Server", "Docker Compose", "xUnit", "Moq", "OpenAPI", "Dependency Injection", "Async/Await", "GitHub Actions", "Azure", "Terraform", "IaC"],
         "type": "backend",
         "demoGifs": [],
         "link": "https://github.com/knetsov91/task_project_management"
+    },
+    {
+        "id": 13,
+        "name": "Task Project Management Frontend",
+        "description": "Angular 22 frontend for the Project & Task Management REST API. Browse users and projects, create projects with an existing user as owner and view or add tasks within each project. Uses Angular reactive forms for validation and RxJS with HttpClient for API requests. A GitHub Actions CI/CD pipeline builds and deploys the app to Azure Static Web Apps.",
+        "tags": ["Angular", "TypeScript", "CSS", "RxJS", "Reactive Forms", "REST API", "Vitest", "Azure Static Web Apps", "GitHub Actions"],
+        "type": "frontend",
+        "related": { "name": "Project & Task Management REST API", "link": "https://github.com/knetsov91/task_project_management" },
+        "demoGifs": [],
+        "link": "https://github.com/knetsov91/task_project_management_frontend"
     }
 ]

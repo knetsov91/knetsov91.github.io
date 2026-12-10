@@ -177,5 +177,15 @@
         "type": "backend",
         "demoGifs": [],
         "link": "https://github.com/knetsov91/task_project_management"
+    },
+    {
+        "id": 13,
+        "name": "Task Project Management Frontend",
+        "description": "Angular 22 frontend for the Project & Task Management REST API. Browse users and projects, create projects with an existing user as owner and view or add tasks within each project. Uses Angular reactive forms for validation and RxJS with HttpClient for API requests. A GitHub Actions CI/CD pipeline builds and deploys the app to Azure Static Web Apps.",
+        "tags": ["Angular", "TypeScript", "CSS", "RxJS", "Reactive Forms", "REST API", "Vitest", "Azure Static Web Apps", "GitHub Actions"],
+        "type": "frontend",
+        "related": { "name": "Project & Task Management REST API", "link": "https://github.com/knetsov91/task_project_management" },
+        "demoGifs": [],
+        "link": "https://github.com/knetsov91/task_project_management_frontend"
     }
 ]

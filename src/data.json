@@ -122,9 +122,9 @@
     {
         "id": 8,
         "name": "Express RESTful API with Angular",
-        "description": "RESTful API built with Node.js and Express, using raw SQL against MySQL. Angular SPA frontend served behind an Nginx reverse proxy, both containerized with Docker. Includes JWT authentication, CI pipelines for both frontend and backend via GitHub Actions, and Azure infrastructure provisioned with Terraform.",
+        "description": "RESTful API built with Node.js and Express, using raw SQL against MySQL. The Angular single-page frontend is written in TypeScript and served behind an Nginx reverse proxy. Both the frontend and backend are containerized with Docker. Includes JWT authentication, GitHub Actions CI for both components and Azure infrastructure provisioned with Terraform.",
         "tags": ["NodeJS", "Express", "Jest",
-         "JWT", "Angular", "MySQL",
+         "JWT", "Angular", "TypeScript", "MySQL",
          "Docker", "Azure", "Terraform",
          "IaC", "GitHub Actions"],
         "type": "full-stack",

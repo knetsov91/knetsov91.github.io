@@ -7,6 +7,13 @@ import { CATEGORY_TAGS, matchesCategories } from "../../utils/categories";
 const PAGE_SIZE = 3;
 const FILTERS = ["all", "frontend", "backend", "full-stack", "infrastructure"];
 const CATEGORIES = Object.keys(CATEGORY_TAGS);
+const LANGUAGE_TAGS = {
+    "C#": ["C#"],
+    Java: ["Java"],
+    JavaScript: ["JavaScript", "NodeJS", "React", "ReactJS"],
+    Python: ["Python"],
+    TypeScript: ["TypeScript", "Angular"],
+};
 
 const Projects = () => {
     const [projects, setProjects] = useState([]);
@@ -14,6 +21,7 @@ const Projects = () => {
     const [filter, setFilter] = useState("all");
     const [demoOnly, setDemoOnly] = useState(false);
     const [categories, setCategories] = useState([]);
+    const [language, setLanguage] = useState(null);
 
     useEffect(() => {
         setProjects(data);
@@ -21,7 +29,9 @@ const Projects = () => {
 
     const matchesType = (p, f) => f === "all" || p.type === f;
     const hasDemo = (p) => p.demoGifs && p.demoGifs.length > 0;
-    const matchesAll = (p, f) => matchesType(p, f) && (!demoOnly || hasDemo(p)) && matchesCategories(p, categories);
+    const matchesLanguage = (p, value) => value === null || LANGUAGE_TAGS[value].some(tag => p.tags.includes(tag));
+    const matchesAll = (p, f, value = language) =>
+        matchesType(p, f) && (!demoOnly || hasDemo(p)) && matchesCategories(p, categories) && matchesLanguage(p, value);
 
     const filtered = projects.filter(p => matchesAll(p, filter));
     const totalPages = Math.ceil(filtered.length / PAGE_SIZE);
@@ -50,8 +60,8 @@ const Projects = () => {
     const countFor = (f) => f === "all"
         ? projects.length
         : projects.filter(p => matchesAll(p, f)).length;
-    const demoCount = projects.filter(p => matchesType(p, filter) && hasDemo(p) && matchesCategories(p, categories)).length;
-    const categoryCount = (c) => projects.filter(p => matchesType(p, filter) && (!demoOnly || hasDemo(p)) && CATEGORY_TAGS[c].some(tag => p.tags.includes(tag))).length;
+    const demoCount = projects.filter(p => matchesAll(p, filter) && hasDemo(p)).length;
+    const categoryCount = (c) => projects.filter(p => matchesType(p, filter) && (!demoOnly || hasDemo(p)) && matchesLanguage(p, language) && matchesCategories(p, [c])).length;
 
     return (
         <>
@@ -91,6 +101,27 @@ const Projects = () => {
                             {c} ({categoryCount(c)})
                         </button>
                     ))}
+                </div>
+                <div className={style.filters} role="group" aria-label="Language">
+                    <span className={style.filterLabel}>Language:</span>
+                    {Object.keys(LANGUAGE_TAGS).map(value => {
+                        const count = projects.filter(p => matchesAll(p, filter, value)).length;
+                        const selected = language === value;
+                        return (
+                            <button
+                                key={value}
+                                onClick={() => {
+                                    setLanguage(selected ? null : value);
+                                    setPage(1);
+                                }}
+                                disabled={count === 0 && !selected}
+                                aria-pressed={selected}
+                                className={selected ? style.active : ""}
+                            >
+                                {value} ({count})
+                            </button>
+                        );
+                    })}
                 </div>
             </div>
             {visible.map(p => <Project project={p} key={p.id} />)}

@@ -172,8 +172,8 @@
     {
         "id": 12,
         "name": "Project & Task Management REST API",
-        "description": "A C# and ASP.NET Core REST API for managing users, projects and tasks. Built with a layered architecture, Entity Framework Core and SQL Server with Docker Compose and unit tests using xUnit and Moq. Features include project ownership, task assignment, priorities, due dates and controlled status transitions. Terraform provisions Azure App Service, API Management, Azure SQL and virtual networking.",
-        "tags": ["C#", ".NET 10", "ASP.NET Core", "REST API", "Entity Framework Core", "SQL Server", "Docker Compose", "xUnit", "Moq", "OpenAPI", "Dependency Injection", "Async/Await", "GitHub Actions", "Azure", "Terraform", "IaC"],
+        "description": "A REST API built in C# with ASP.NET Core for managing users, projects and tasks. It uses a layered architecture with Entity Framework Core and SQL Server, Docker Compose for local development and xUnit and Moq for unit testing. Features include authentication, authorization, project ownership, task assignment, priorities, due dates and controlled status transitions. Terraform provisions Azure App Service, API Management, Azure SQL and virtual networking.",
+        "tags": ["C#", ".NET 10", "ASP.NET Core", "REST API", "EF Core", "SQL Server", "Docker Compose", "xUnit", "Moq", "OpenAPI", "Dependency Injection", "Async/Await", "GitHub Actions", "Azure", "Terraform", "IaC"],
         "type": "backend",
         "demoGifs": [],
         "link": "https://github.com/knetsov91/task_project_management"
